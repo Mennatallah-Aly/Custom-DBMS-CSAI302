@@ -1,6 +1,21 @@
 # Custom-DBMS-CSAI302
 Custom Database Management System – CSAI 302 Course Project, Fall 2026
 
+## Milestone 5 - Distributed Layer
+
+M5 uses independently persisted Raft peers and the M4 transaction engine for
+shard materialization. It supports replicated shards, atomic cross-shard write
+batches, failover with catch-up, and exact Euclidean or cosine top-k search.
+
+```text
+python -m distributed.demo
+python -m unittest discover -s tests -p test_m5_distributed.py -v
+python -m benchmarks.bench_m5
+```
+
+See [M5 design and reproduction](docs/m5.md) for the API, process failure
+model, correctness checks and measured results.
+
 ## Milestone 4 - Transaction and Recovery System
 
 M4 adds MVCC transactions with four isolation levels, strict two-phase row

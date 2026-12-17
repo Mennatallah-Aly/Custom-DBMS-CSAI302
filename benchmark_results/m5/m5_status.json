@@ -1,0 +1,41 @@
+{
+  "python": "3.12.10",
+  "os": "Windows-11-10.0.26300-SP0",
+  "processor": "Intel64 Family 6 Model 140 Stepping 1, GenuineIntel",
+  "logical_cpus": 8,
+  "nodes": "spawned processes on one machine, with directed pipes and independent storage directories",
+  "layouts": [
+    {
+      "nodes": 1,
+      "shards": 1,
+      "replicas": 1
+    },
+    {
+      "nodes": 3,
+      "shards": 3,
+      "replicas": 2
+    },
+    {
+      "nodes": 5,
+      "shards": 5,
+      "replicas": 3
+    }
+  ],
+  "clients": 1,
+  "seed_first": 302,
+  "rows": 96,
+  "dimensions": 8,
+  "queries_per_run": 8,
+  "transactions_and_reads_per_run": 24,
+  "top_k": 5,
+  "repeats_per_layout": 5,
+  "warm_up": true,
+  "samples": 980,
+  "all_correct": true,
+  "plots": [
+    "m5_write_latency.svg",
+    "m5_write_throughput.svg",
+    "m5_vector_latency.svg",
+    "m5_failover.svg"
+  ]
+}
