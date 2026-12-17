@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="465" viewBox="0 0 820 465" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" font-size="21">M4 MVCC: serialization-failure abort rate</text>
+<text x="20" y="54">Aborted attempts / all attempts, percent (mean +/- 1 SD) · mean ± 1 sample SD</text>
+<text x="20" y="87">COMMITTED / 1T</text>
+<rect x="230" y="73" width="0.00" height="18" fill="#348096"/>
+<path d="M230.00 82H230.00 M230.00 77v10 M230.00 77v10" stroke="#17333b"/>
+<text x="665" y="87">0 ± 0</text>
+<text x="20" y="127">COMMITTED / 2T</text>
+<rect x="230" y="113" width="0.00" height="18" fill="#348096"/>
+<path d="M230.00 122H230.00 M230.00 117v10 M230.00 117v10" stroke="#17333b"/>
+<text x="665" y="127">0 ± 0</text>
+<text x="20" y="167">COMMITTED / 4T</text>
+<rect x="230" y="153" width="0.00" height="18" fill="#348096"/>
+<path d="M230.00 162H230.00 M230.00 157v10 M230.00 157v10" stroke="#17333b"/>
+<text x="665" y="167">0 ± 0</text>
+<text x="20" y="207">REPEATABLE READ / 1T</text>
+<rect x="230" y="193" width="0.00" height="18" fill="#348096"/>
+<path d="M230.00 202H230.00 M230.00 197v10 M230.00 197v10" stroke="#17333b"/>
+<text x="665" y="207">0 ± 0</text>
+<text x="20" y="247">REPEATABLE READ / 2T</text>
+<rect x="230" y="233" width="133.74" height="18" fill="#348096"/>
+<path d="M284.24 242H443.25 M284.24 237v10 M443.25 237v10" stroke="#17333b"/>
+<text x="665" y="247">18.75 ± 11.1</text>
+<text x="20" y="287">REPEATABLE READ / 4T</text>
+<rect x="230" y="273" width="386.26" height="18" fill="#348096"/>
+<path d="M592.51 282H640.00 M592.51 277v10 M640.00 277v10" stroke="#17333b"/>
+<text x="665" y="287">54.14 ± 3.33</text>
+<text x="20" y="327">SERIALIZABLE / 1T</text>
+<rect x="230" y="313" width="0.00" height="18" fill="#348096"/>
+<path d="M230.00 322H230.00 M230.00 317v10 M230.00 317v10" stroke="#17333b"/>
+<text x="665" y="327">0 ± 0</text>
+<text x="20" y="367">SERIALIZABLE / 2T</text>
+<rect x="230" y="353" width="46.52" height="18" fill="#348096"/>
+<path d="M230.00 362H344.70 M230.00 357v10 M344.70 357v10" stroke="#17333b"/>
+<text x="665" y="367">6.52 ± 9.56</text>
+<text x="20" y="407">SERIALIZABLE / 4T</text>
+<rect x="230" y="393" width="299.69" height="18" fill="#348096"/>
+<path d="M503.29 402H556.10 M503.29 397v10 M556.10 397v10" stroke="#17333b"/>
+<text x="665" y="407">42.01 ± 3.7</text>
+</svg>

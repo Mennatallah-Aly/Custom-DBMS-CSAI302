@@ -1,0 +1,57 @@
+{
+  "milestone": "M4 Transaction and Recovery System",
+  "seed": 302,
+  "repeats": 5,
+  "warm_up": true,
+  "iterations_per_thread": 10,
+  "thread_counts": [
+    1,
+    2,
+    4
+  ],
+  "isolation_levels": [
+    "READ COMMITTED",
+    "REPEATABLE READ",
+    "SERIALIZABLE"
+  ],
+  "deadlock_cycles_per_run": 8,
+  "recovery_rows": 40,
+  "recovery_configs": [
+    {
+      "winner_updates": 40,
+      "loser_updates": 4
+    },
+    {
+      "winner_updates": 160,
+      "loser_updates": 16
+    },
+    {
+      "winner_updates": 320,
+      "loser_updates": 32
+    }
+  ],
+  "recovery_modes": [
+    "no_checkpoint",
+    "with_checkpoint"
+  ],
+  "python": "3.14.8",
+  "os": "Windows-10-10.0.19045-SP0",
+  "processor": "Intel64 Family 6 Model 158 Stepping 9, GenuineIntel",
+  "plots_created": [
+    "m4_concurrency_throughput.png",
+    "m4_concurrency_abort_rate.png",
+    "m4_recovery_ms.png",
+    "m4_concurrency_throughput.svg",
+    "m4_concurrency_abort_rate.svg",
+    "m4_recovery_ms.svg"
+  ],
+  "all_correct": true,
+  "methodology_notes": [
+    "Each concurrency run uses a fresh temporary database and one row; every thread commits a fixed number of successful increments using an atomic update callback under a row X lock.",
+    "Serialization failures and deadlock victims are retried; abort_rate_pct = aborted attempts / (successful + aborted).",
+    "Latency percentiles cover successful transactions only; throughput counts successful commits over the barrier-to-join wall time including fsync'd commits.",
+    "Deadlock cycles use two threads that lock two rows in opposite order; one transaction must be detected as victim and fully rolled back.",
+    "Recovery runs lose all dirty buffer frames via simulated process crash; WAL records survive. The no_checkpoint case exercises full redo+undo; the with_checkpoint case flushes data pages and records a checkpoint before the loser updates.",
+    "Recovery duration measures reopening Database(path), which includes WAL parsing/validation, analysis, redo, undo and final page flushing, not the crash workload itself."
+  ]
+}

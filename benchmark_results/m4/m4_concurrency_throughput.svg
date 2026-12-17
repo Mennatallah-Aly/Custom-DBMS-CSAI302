@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="465" viewBox="0 0 820 465" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" font-size="21">M4 MVCC: concurrent increment throughput</text>
+<text x="20" y="54">Successful transactions per second (mean +/- 1 SD) · mean ± 1 sample SD</text>
+<text x="20" y="87">COMMITTED / 1T</text>
+<rect x="230" y="73" width="378.13" height="18" fill="#348096"/>
+<path d="M576.27 82H640.00 M576.27 77v10 M640.00 77v10" stroke="#17333b"/>
+<text x="665" y="87">293.9 ± 24.8</text>
+<text x="20" y="127">COMMITTED / 2T</text>
+<rect x="230" y="113" width="304.81" height="18" fill="#348096"/>
+<path d="M489.59 122H580.04 M489.59 117v10 M580.04 117v10" stroke="#17333b"/>
+<text x="665" y="127">236.9 ± 35.1</text>
+<text x="20" y="167">COMMITTED / 4T</text>
+<rect x="230" y="153" width="263.08" height="18" fill="#348096"/>
+<path d="M466.72 162H519.44 M466.72 157v10 M519.44 157v10" stroke="#17333b"/>
+<text x="665" y="167">204.5 ± 20.5</text>
+<text x="20" y="207">REPEATABLE READ / 1T</text>
+<rect x="230" y="193" width="280.95" height="18" fill="#348096"/>
+<path d="M450.79 202H571.12 M450.79 197v10 M571.12 197v10" stroke="#17333b"/>
+<text x="665" y="207">218.4 ± 46.8</text>
+<text x="20" y="247">REPEATABLE READ / 2T</text>
+<rect x="230" y="233" width="243.13" height="18" fill="#348096"/>
+<path d="M408.83 242H537.43 M408.83 237v10 M537.43 237v10" stroke="#17333b"/>
+<text x="665" y="247">189 ± 50</text>
+<text x="20" y="287">REPEATABLE READ / 4T</text>
+<rect x="230" y="273" width="139.71" height="18" fill="#348096"/>
+<path d="M344.84 282H394.59 M344.84 277v10 M394.59 277v10" stroke="#17333b"/>
+<text x="665" y="287">108.6 ± 19.3</text>
+<text x="20" y="327">SERIALIZABLE / 1T</text>
+<rect x="230" y="313" width="324.72" height="18" fill="#348096"/>
+<path d="M488.12 322H621.33 M488.12 317v10 M621.33 317v10" stroke="#17333b"/>
+<text x="665" y="327">252.4 ± 51.8</text>
+<text x="20" y="367">SERIALIZABLE / 2T</text>
+<rect x="230" y="353" width="310.18" height="18" fill="#348096"/>
+<path d="M460.05 362H620.31 M460.05 357v10 M620.31 357v10" stroke="#17333b"/>
+<text x="665" y="367">241.1 ± 62.3</text>
+<text x="20" y="407">SERIALIZABLE / 4T</text>
+<rect x="230" y="393" width="168.57" height="18" fill="#348096"/>
+<path d="M379.34 402H417.81 M379.34 397v10 M417.81 397v10" stroke="#17333b"/>
+<text x="665" y="407">131 ± 14.9</text>
+</svg>
