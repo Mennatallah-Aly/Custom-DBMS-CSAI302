@@ -1,0 +1,2 @@
+cycles,runs,cycles_per_second_mean,cycles_per_second_std,cycles_per_second_median,cycle_mean_ms_mean,cycle_mean_ms_std,cycle_mean_ms_median,cycle_p50_ms_mean,cycle_p50_ms_std,cycle_p50_ms_median,cycle_p95_ms_mean,cycle_p95_ms_std,cycle_p95_ms_median,deadlocks_detected_mean,deadlocks_detected_std,deadlocks_detected_median
+8,5,90.0041867275561,6.814763762027816,92.39347608979946,11.166697498629219,0.9269196014279026,10.823275000802823,11.105249996762723,0.783872239645081,10.771349996502977,12.11497700001928,1.7415567536798227,11.35462499296409,8.0,0.0,8.0

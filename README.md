@@ -1,6 +1,44 @@
 # Custom-DBMS-CSAI302
 Custom Database Management System – CSAI 302 Course Project, Fall 2026
 
+## Milestone 4 - Transaction and Recovery System
+
+M4 adds MVCC transactions with four isolation levels, strict two-phase row
+locking with deadlock detection, a checksummed write-ahead log and ARIES
+redo/undo recovery (including checkpoints and simulated crashes). It reuses
+the team's `storage.disk_manager.DiskManager` and
+`storage.buffer_pool.BufferPoolManager`; M1/M2 modules are unchanged.
+
+```python
+from transactions import Database, IsolationLevel
+
+db = Database("data/mydb")  # default SERIALIZABLE
+db.create_table("accounts", ["id", "name", "balance"])
+with db.transaction(IsolationLevel.READ_COMMITTED) as tx:
+    row_id = tx.insert("accounts", (1, "Alice", 100))
+    tx.update("accounts", row_id, {"balance": 90})
+    print(tx.get("accounts", row_id))
+```
+
+- `transactions/engine.py`: `Database`, `Transaction`, MVCC visibility, commit/abort, ARIES recovery
+- `transactions/isolation.py`: READ UNCOMMITTED / READ COMMITTED / REPEATABLE READ / SERIALIZABLE
+- `transactions/lock_manager.py`: S/X locks, upgrades, wait-for graph, youngest-victim deadlock detection
+- `transactions/wal.py` + `transactions/storage.py`: WAL records with CRC32, torn-tail repair, `WALDisk` WAL-rule adapter
+- `transactions/page.py`: row version-chain page with page-LSN header
+- `tests/test_m4_*.py`: 25 tests for MVCC/isolation, locks/deadlocks and recovery
+- `benchmarks/bench_m4.py`: reproducible concurrency, deadlock and recovery benchmarks
+- `docs/m4.md`: design, isolation behavior, ARIES phases, results, limitations and integration notes
+- `benchmark_results/m4/`: raw/summary CSVs, `m4_status.json` and SVG/PNG plots
+
+Run from the repository root:
+
+```powershell
+python -m unittest discover -s tests -v
+python -m benchmarks.bench_m4
+```
+
+See `docs/m4.md` for test evidence, measured results and the crash model.
+
 ## Member 4 · persistence, object storage and benchmarks
 
 Use `ObjectStore(directory).put(blob)` for large byte strings. Store the returned
