@@ -82,3 +82,69 @@ M2 starts with 500 rows and replays 200 operations, with either 90% reads or
 90% writes. Indexed lookup timing includes fetching the matching row. The B+
 Tree searches a reloaded snapshot in memory, while the LSM can read SSTable
 pages. The CSV records foreground operations and persistence costs separately.
+
+## Member 1 / M3 - Query Processing Engine
+
+The M3 query-processing layer is implemented in `query/` and integrates with
+the existing RowLayout and ColumnLayout storage implementations.
+
+### Features
+
+- **Catalog:** Registers tables and exposes their storage metadata.
+- **ORM API:** Provides table selection, structured filtering, and aggregation.
+- **Query Engine:** Executes filtering, projection, joins, and aggregation.
+- **Vectorized Operations:** Uses NumPy-based batch filtering and projection,
+  plus batched vectorized join comparisons.
+- **Join Algorithms:** Supports nested-loop, hash, and vectorized joins.
+- **Cost-Based Optimizer:** Estimates nested-loop and hash join costs and
+  selects the lower estimated-cost algorithm for automatic joins.
+- **Query Plans:** Exposes the most recent execution plan through `explain()`.
+- **Aggregation:** Supports `SUM(column_a * column_b)` through `sum_product()`.
+
+The ORM accepts structured filter conditions rather than raw SQL strings.
+The current implementation does not provide a general-purpose SQL parser.
+
+### Running M3 Tests
+
+Run all project tests from the repository root:
+
+```powershell
+python -m pytest -q
+```
+
+### Running the M3 Benchmark
+
+```powershell
+python -m benchmarks.bench_m3 --rows 500 --repeats 5
+```
+
+The benchmark writes raw measurements, summary statistics, execution plans,
+and status metadata to `benchmarks/benchmark_results/m3/`.
+
+The checked-in sample benchmark uses 500 rows per table and five measured
+repetitions. It uses deterministic synthetic data, not an official TPC-H dataset.
+JOIN timings include result materialization, and SELECT timings include
+filtering and projection.
+
+### Sample Benchmark Results
+
+| Operation | Algorithm | Average time (ms) |
+|---|---|---:|
+| JOIN | Auto | 20.84 |
+| JOIN | Hash | 23.07 |
+| JOIN | Nested Loop | 41.94 |
+| JOIN | Vectorized | 42.74 |
+| SELECT + Filter + Project | Vectorized Filter | 11.00 |
+
+The optimizer selected the hash join algorithm in this sample run.
+All SELECT and JOIN correctness checks passed.
+
+### TPC-H Q6 Correctness Test
+
+`tests/m3/test_tpch_q6.py` checks the Q6 filtering and aggregation semantics
+using a small synthetic lineitem-like dataset. It tests date boundaries,
+discount bounds, quantity filtering, and
+`SUM(extendedprice * discount)` with both RowLayout and ColumnLayout.
+
+This is a correctness test using synthetic data, not a benchmark on the
+official TPC-H dataset.
