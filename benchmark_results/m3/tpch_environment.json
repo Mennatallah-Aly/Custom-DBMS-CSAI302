@@ -1,0 +1,10 @@
+{
+  "machine": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "cpus": 12,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.12",
+  "seed": 302,
+  "dataset": "tpch-style scale=10.0",
+  "concurrency": 1,
+  "command": "python.exe C:\\Users\\HD  TECH\\ADB_proj\\Custom-DBMS-CSAI302\\benchmarks\\tpch\\bench_tpch.py --scale 10"
+}

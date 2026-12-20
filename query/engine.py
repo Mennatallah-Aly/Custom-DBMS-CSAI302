@@ -281,6 +281,63 @@ class QueryEngine:
 
         return total
 
+    AGGREGATES = {"sum", "count", "avg", "min", "max", "sum_product"}
+
+    def aggregate(
+        self,
+        table_name: str,
+        group_by: list[str],
+        aggregates: list[tuple[str, str, str]],
+        filter_conditions: list[tuple[str, str, object]] | None = None,
+    ) -> list[tuple]:
+        """GROUP BY group_by with (func, column, alias) aggregates, sorted by group."""
+        schema = self.catalog.get_table(table_name).columns
+        if not aggregates:
+            raise ValueError("At least one aggregate is required")
+        inputs = []  # each aggregate's input columns as a tuple
+        for func, column, _alias in aggregates:
+            if func not in self.AGGREGATES:
+                raise ValueError(f"Unsupported aggregate: {func}")
+            if func == "sum_product" and (not isinstance(column, tuple) or len(column) != 2):
+                raise ValueError("sum_product takes a (left, right) column pair")
+            names = column if func == "sum_product" else (column,)
+            for name in names:
+                if name not in schema and not (name == "*" and func == "count"):
+                    raise ValueError(f"Unknown aggregate column: {name}")
+            inputs.append(tuple(name for name in names if name != "*"))
+        value_columns = [name for names in inputs for name in names]
+        columns = list(dict.fromkeys(list(group_by) + value_columns))
+        rows = self.select(table_name, columns=columns, filter_conditions=filter_conditions)
+        position = {column: index for index, column in enumerate(columns)}
+        groups: dict[tuple, list[tuple]] = {}
+        for row in rows:
+            groups.setdefault(tuple(row[position[c]] for c in group_by), []).append(row)
+
+        def compute(func, column, members):
+            if func == "count":
+                return len(members)
+            if func == "sum_product":
+                left, right = (position[name] for name in column)
+                return sum(row[left] * row[right] for row in members)
+            values = [row[position[column]] for row in members]
+            if func == "sum":
+                return sum(values)
+            if func == "avg":
+                return sum(values) / len(values)
+            return min(values) if func == "min" else max(values)
+
+        self.last_query_plan = QueryPlan(
+            operation="Aggregate",
+            details=f"GROUP BY {', '.join(group_by) or '()'}: "
+                    + ", ".join(f"{f}({c}) AS {a}" for f, c, a in aggregates),
+            estimated_cost=len(rows),
+            children=(self.last_query_plan,),
+        )
+        return [
+            key + tuple(compute(f, c, members) for f, c, _ in aggregates)
+            for key, members in sorted(groups.items())
+        ]
+
     def join(
         self,
         left_table: str,

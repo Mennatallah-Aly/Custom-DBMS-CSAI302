@@ -268,7 +268,7 @@ def main():
     parser.add_argument(
         "--output",
         type=Path,
-        default=Path("benchmarks/benchmark_results/m3"),
+        default=Path("benchmark_results/m3"),
     )
     args = parser.parse_args()
 
