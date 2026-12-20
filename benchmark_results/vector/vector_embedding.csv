@@ -1,0 +1,2 @@
+model_id,revision,dimension,texts,seconds,texts_per_s
+sentence-transformers/all-MiniLM-L6-v2,unknown,384,50000,208.8,239.5

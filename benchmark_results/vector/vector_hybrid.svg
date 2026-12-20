@@ -1,0 +1,41 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="465" viewBox="0 0 820 465" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" font-size="21">Hybrid search latency, 10000 rows</text>
+<text x="20" y="54">ms · mean ± 1 sample SD</text>
+<text x="20" y="87">sel=0.01 k=1</text>
+<rect x="230" y="73" width="1.38" height="18" fill="#348096"/>
+<path d="M231.34 82H231.43 M231.34 77v10 M231.43 77v10" stroke="#17333b"/>
+<text x="665" y="87">8.471 ± 0.291</text>
+<text x="20" y="127">sel=0.01 k=10</text>
+<rect x="230" y="113" width="1.43" height="18" fill="#348096"/>
+<path d="M231.37 122H231.50 M231.37 117v10 M231.50 117v10" stroke="#17333b"/>
+<text x="665" y="127">8.785 ± 0.403</text>
+<text x="20" y="167">sel=0.01 k=50</text>
+<rect x="230" y="153" width="2.05" height="18" fill="#348096"/>
+<path d="M231.83 162H232.27 M231.83 157v10 M232.27 157v10" stroke="#17333b"/>
+<text x="665" y="167">12.58 ± 1.35</text>
+<text x="20" y="207">sel=0.1 k=1</text>
+<rect x="230" y="193" width="11.89" height="18" fill="#348096"/>
+<path d="M239.42 202H244.36 M239.42 197v10 M244.36 197v10" stroke="#17333b"/>
+<text x="665" y="207">72.82 ± 15.1</text>
+<text x="20" y="247">sel=0.1 k=10</text>
+<rect x="230" y="233" width="11.11" height="18" fill="#348096"/>
+<path d="M240.68 242H241.53 M240.68 237v10 M241.53 237v10" stroke="#17333b"/>
+<text x="665" y="247">68.04 ± 2.6</text>
+<text x="20" y="287">sel=0.1 k=50</text>
+<rect x="230" y="273" width="12.58" height="18" fill="#348096"/>
+<path d="M241.75 282H243.42 M241.75 277v10 M243.42 277v10" stroke="#17333b"/>
+<text x="665" y="287">77.07 ± 5.12</text>
+<text x="20" y="327">sel=0.5 k=1</text>
+<rect x="230" y="313" width="53.49" height="18" fill="#348096"/>
+<path d="M277.25 322H289.73 M277.25 317v10 M289.73 317v10" stroke="#17333b"/>
+<text x="665" y="327">327.6 ± 38.2</text>
+<text x="20" y="367">sel=0.5 k=10</text>
+<rect x="230" y="353" width="47.66" height="18" fill="#348096"/>
+<path d="M276.35 362H278.97 M276.35 357v10 M278.97 357v10" stroke="#17333b"/>
+<text x="665" y="367">291.9 ± 8.01</text>
+<text x="20" y="407">sel=0.5 k=50</text>
+<rect x="230" y="393" width="347.22" height="18" fill="#348096"/>
+<path d="M514.43 402H640.00 M514.43 397v10 M640.00 397v10" stroke="#17333b"/>
+<text x="665" y="407">2126 ± 385</text>
+</svg>

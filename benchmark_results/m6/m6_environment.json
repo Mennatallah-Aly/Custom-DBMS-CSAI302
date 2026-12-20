@@ -1,0 +1,10 @@
+{
+  "machine": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "cpus": 12,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.12",
+  "seed": 302,
+  "dataset": "warehouse domain, sizes [1000, 5000, 20000]",
+  "concurrency": 8,
+  "command": "python.exe C:\\Users\\HD  TECH\\ADB_proj\\Custom-DBMS-CSAI302\\benchmarks\\bench_m6.py"
+}

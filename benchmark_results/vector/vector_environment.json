@@ -1,0 +1,16 @@
+{
+  "machine": "Intel64 Family 6 Model 158 Stepping 13, GenuineIntel",
+  "cpus": 12,
+  "os": "Windows-11-10.0.26300-SP0",
+  "python": "3.13.12",
+  "seed": 302,
+  "dataset": "warehouse product descriptions, 50000 rows",
+  "concurrency": 1,
+  "command": "python.exe C:\\Users\\HD  TECH\\ADB_proj\\Custom-DBMS-CSAI302\\benchmarks\\bench_vector.py",
+  "model": {
+    "model_id": "sentence-transformers/all-MiniLM-L6-v2",
+    "revision": "unknown",
+    "dimension": 384,
+    "source": "https://huggingface.co/sentence-transformers/all-MiniLM-L6-v2"
+  }
+}
