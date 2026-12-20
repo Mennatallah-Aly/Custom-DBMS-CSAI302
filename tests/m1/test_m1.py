@@ -28,7 +28,7 @@ for layout in layouts:
         assert list(table.scan()) == [record(i) for i in range(160)]
         assert table.get_row(151) == record(151)
 """
-        env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[1]))
+        env = dict(os.environ, PYTHONPATH=str(Path(__file__).resolve().parents[2]))
         env.pop("PYTHONOPTIMIZE", None)
         with tempfile.TemporaryDirectory() as directory:
             for program in (writer, reader):
