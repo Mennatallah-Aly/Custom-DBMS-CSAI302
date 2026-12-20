@@ -1,21 +1,6 @@
 # Custom-DBMS-CSAI302
 Custom Database Management System – CSAI 302 Course Project, Fall 2026
 
-## Milestone 5 - Distributed Layer
-
-M5 uses independently persisted Raft peers and the M4 transaction engine for
-shard materialization. It supports replicated shards, atomic cross-shard write
-batches, failover with catch-up, and exact Euclidean or cosine top-k search.
-
-```text
-python -m distributed.demo
-python -m unittest discover -s tests -p test_m5_distributed.py -v
-python -m benchmarks.bench_m5
-```
-
-See [M5 design and reproduction](docs/m5.md) for the API, process failure
-model, correctness checks and measured results.
-
 ## Milestone 4 - Transaction and Recovery System
 
 M4 adds MVCC transactions with four isolation levels, strict two-phase row
@@ -40,7 +25,7 @@ with db.transaction(IsolationLevel.READ_COMMITTED) as tx:
 - `transactions/lock_manager.py`: S/X locks, upgrades, wait-for graph, youngest-victim deadlock detection
 - `transactions/wal.py` + `transactions/storage.py`: WAL records with CRC32, torn-tail repair, `WALDisk` WAL-rule adapter
 - `transactions/page.py`: row version-chain page with page-LSN header
-- `tests/test_m4_*.py`: 25 tests for MVCC/isolation, locks/deadlocks and recovery
+- `tests/m4/test_m4_*.py`: 25 tests for MVCC/isolation, locks/deadlocks and recovery
 - `benchmarks/bench_m4.py`: reproducible concurrency, deadlock and recovery benchmarks
 - `docs/m4.md`: design, isolation behavior, ARIES phases, results, limitations and integration notes
 - `benchmark_results/m4/`: raw/summary CSVs, `m4_status.json` and SVG/PNG plots
@@ -48,7 +33,7 @@ with db.transaction(IsolationLevel.READ_COMMITTED) as tx:
 Run from the repository root:
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m pytest -q
 python -m benchmarks.bench_m4
 ```
 
@@ -81,13 +66,13 @@ Run the tests and reproduce both sets of measurements from the repository root.
 The replacement-policy experiment uses Member 3's `storage/buffer_pool.py`.
 
 ```powershell
-python -m unittest discover -s tests -v
+python -m pytest -q
 python -m benchmarks.bench_m1
 python -m benchmarks.bench_m2
 ```
 
 The scripts write raw per-run CSVs, summaries, environment and workload settings,
-and plots under `benchmark_results/m1` and `benchmark_results/m2` by default. Sample outputs checked into this branch are under `benchmarks/benchmark_results/`. Both use
+and plots under `benchmark_results/m1` and `benchmark_results/m2` by default. Earlier sample outputs are kept under `benchmark_results/m1/earlier_run/` and `benchmark_results/m2/earlier_run/`. Both use
 seed 302, warm-up, and five measured repetitions per configuration by default.
 The M1 policy test compares identical page sequences on eight frames. Its hit/miss
 ratios describe the DBMS buffer pool. Page I/O timings measure calls to DiskManager
@@ -117,7 +102,8 @@ the existing RowLayout and ColumnLayout storage implementations.
 - **Aggregation:** Supports `SUM(column_a * column_b)` through `sum_product()`.
 
 The ORM accepts structured filter conditions rather than raw SQL strings.
-The current implementation does not provide a general-purpose SQL parser.
+The current implementation does not provide a general-purpose SQL parser; the ORM is the
+query interface (grammar and input rules in `docs/m6.md`).
 
 ### Running M3 Tests
 
@@ -134,7 +120,7 @@ python -m benchmarks.bench_m3 --rows 500 --repeats 5
 ```
 
 The benchmark writes raw measurements, summary statistics, execution plans,
-and status metadata to `benchmarks/benchmark_results/m3/`.
+and status metadata to `benchmark_results/m3/`.
 
 The checked-in sample benchmark uses 500 rows per table and five measured
 repetitions. It uses deterministic synthetic data, not an official TPC-H dataset.
