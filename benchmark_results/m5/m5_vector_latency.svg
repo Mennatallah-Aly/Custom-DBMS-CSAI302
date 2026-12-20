@@ -1,0 +1,29 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="345" viewBox="0 0 820 345" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" font-size="21">M5 exact top-k and flat reference</text>
+<text x="20" y="54">Milliseconds · mean ± 1 sample SD</text>
+<text x="20" y="87">1N/1S flat scan</text>
+<rect x="230" y="73" width="26.61" height="18" fill="#348096"/>
+<path d="M253.77 82H259.45 M253.77 77v10 M259.45 77v10" stroke="#17333b"/>
+<text x="665" y="87">0.1713 ± 0.0183</text>
+<text x="20" y="127">1N/1S sharded</text>
+<rect x="230" y="113" width="57.89" height="18" fill="#348096"/>
+<path d="M274.13 122H301.66 M274.13 117v10 M301.66 117v10" stroke="#17333b"/>
+<text x="665" y="127">0.3726 ± 0.0886</text>
+<text x="20" y="167">3N/3S flat scan</text>
+<rect x="230" y="153" width="29.21" height="18" fill="#348096"/>
+<path d="M253.94 162H264.48 M253.94 157v10 M264.48 157v10" stroke="#17333b"/>
+<text x="665" y="167">0.188 ± 0.0339</text>
+<text x="20" y="207">3N/3S sharded</text>
+<rect x="230" y="193" width="178.51" height="18" fill="#348096"/>
+<path d="M343.02 202H474.00 M343.02 197v10 M474.00 197v10" stroke="#17333b"/>
+<text x="665" y="207">1.149 ± 0.421</text>
+<text x="20" y="247">5N/5S flat scan</text>
+<rect x="230" y="233" width="34.69" height="18" fill="#348096"/>
+<path d="M262.73 242H266.65 M262.73 237v10 M266.65 237v10" stroke="#17333b"/>
+<text x="665" y="247">0.2233 ± 0.0126</text>
+<text x="20" y="287">5N/5S sharded</text>
+<rect x="230" y="273" width="350.43" height="18" fill="#348096"/>
+<path d="M520.86 282H640.00 M520.86 277v10 M640.00 277v10" stroke="#17333b"/>
+<text x="665" y="287">2.255 ± 0.383</text>
+</svg>

@@ -1,0 +1,17 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="820" height="225" viewBox="0 0 820 225" font-family="sans-serif" font-size="14">
+<rect width="100%" height="100%" fill="white"/>
+<text x="20" y="30" font-size="21">M5 two-key commit throughput</text>
+<text x="20" y="54">Committed transactions per second · mean ± 1 sample SD</text>
+<text x="20" y="87">1N/1S commit</text>
+<rect x="230" y="73" width="391.67" height="18" fill="#348096"/>
+<path d="M603.34 82H640.00 M603.34 77v10 M640.00 77v10" stroke="#17333b"/>
+<text x="665" y="87">63.63 ± 2.98</text>
+<text x="20" y="127">3N/3S commit</text>
+<rect x="230" y="113" width="122.75" height="18" fill="#348096"/>
+<path d="M315.53 122H389.96 M315.53 117v10 M389.96 117v10" stroke="#17333b"/>
+<text x="665" y="127">19.94 ± 6.05</text>
+<text x="20" y="167">5N/5S commit</text>
+<rect x="230" y="153" width="74.13" height="18" fill="#348096"/>
+<path d="M295.78 162H312.47 M295.78 157v10 M312.47 157v10" stroke="#17333b"/>
+<text x="665" y="167">12.04 ± 1.36</text>
+</svg>
