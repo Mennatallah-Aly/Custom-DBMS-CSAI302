@@ -39,12 +39,9 @@ class IndexManager:
     def insert(self, key: Any, value: Any) -> str:
         self.write_ops += 1
         chosen = self.select_index_type(is_range=False)
-        if chosen == "lsm" and self.lsm_index is not None:
-            self.lsm_index.insert(key, value)
-        elif self.bplus_index is not None:
-            self.bplus_index.insert(key, value)
-        else:
-            self.lsm_index.insert(key, value)
+        for index in (self.bplus_index, self.lsm_index):
+            if index is not None:
+                index.insert(key, value)
         return chosen
 
     def search(self, key: Any) -> tuple[Any, str]:
