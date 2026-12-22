@@ -1,4 +1,4 @@
-"""Warehouse domain (placeholder until the team names its declared domain): seeded data + loader.
+"""Warehouse inventory and shipment domain: seeded data + loader.
 
 Swap this module to change domain; nothing else depends on its contents beyond SCHEMA/INDEXES.
 """
